@@ -1,0 +1,14 @@
+{
+  "name": "Little Lives: A Place to Belong",
+  "short_name": "Little Lives",
+  "description": "Every little life deserves a place to belong.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#eaf3e2",
+  "theme_color": "#eaf3e2",
+  "icons": [
+    { "src": "art/ui/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "art/ui/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

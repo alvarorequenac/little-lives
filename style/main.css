@@ -1,0 +1,31 @@
+/* The stage: canvas, title, fades. */
+:root { --ink: #eaf3e2; --cream: #fffdf2; --paper: #fffaf0; --burg: #2f5540; --burg-d: #1f3a30; --amber: #f0b45c; --amber-d: #c9808f; --wood: #33443a; --soft: #5f6f62; --lav: #a890cf; --rose: #b0536a;
+  --serif: "Trebuchet MS", "Segoe UI", "Avenir Next", system-ui, sans-serif; --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+body { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } input[type=text] { user-select: text; -webkit-user-select: text; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--ink); color: var(--wood); font: 16.5px/1.5 var(--serif); -webkit-text-size-adjust: 100%; }
+#game { position: fixed; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+canvas { display: block; }
+#view, .px { image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; }
+#view { transform-origin: 0 0; will-change: transform; }
+button, input, select { font: inherit; color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#title { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; text-align: center; padding: calc(7vh + var(--st)) 20px 0; pointer-events: none;  }
+#title.on { display: flex; }
+#title h1 { margin: 0; font-weight: 800; font-size: clamp(44px, 9vw, 104px); line-height: .95; letter-spacing: -.035em; color: #fffdf2; text-wrap: balance; paint-order: stroke fill; -webkit-text-stroke: clamp(7px, 1.1vw, 13px) #2f5540; filter: drop-shadow(0 5px 0 rgba(31, 58, 48, .4)); }
+#title h1 span { display: block; font-size: .3em; letter-spacing: 0; font-weight: 700; margin-top: .5em; color: #ffe9b8; -webkit-text-stroke-width: clamp(5px, .7vw, 8px); }
+#title p { margin: 12px 0 0; max-width: 26em; font-size: clamp(14px, 1.5vw, 18px); color: #1f3a30; font-weight: 700; background: rgba(255, 253, 242, .82); border-radius: 99px; padding: 5px 18px; text-wrap: balance; }
+#menu { display: flex; flex-direction: column; gap: 10px; margin-top: clamp(20px, 5vh, 44px); pointer-events: auto; width: min(240px, 80vw); text-shadow: none; }
+@media (max-height: 460px) { #title { padding-top: calc(4vh + var(--st)); } #title h1 { font-size: 46px; } #title h1 span { font-size: .36em; margin-top: .3em; } #title p { margin-top: 6px; } #menu { flex-direction: row; width: auto; margin-top: 14px; } }
+
+#fade { position: fixed; inset: 0; background: #dcebd6; opacity: 0; pointer-events: none; transition: opacity .32s; z-index: 40; }
+#fade.on { opacity: 1; pointer-events: auto; }
+#loading { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; gap: 14px; background: var(--ink); text-align: center; font-weight: 700; color: var(--burg); transition: opacity .6s; }
+#loading p { margin: 0; padding: 0 20px; }
+#loading.off { opacity: 0; pointer-events: none; }
+#loading div { width: 180px; height: 4px; background: #c9dcc4; border-radius: 4px; overflow: hidden; margin: auto; }
+#loading i { display: block; height: 100%; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+#menu { position: absolute; bottom: calc(3vh + var(--sb)); margin: 0; }
+@media (min-width: 700px) and (min-height: 461px) { #menu { flex-direction: row; justify-content: center; width: auto; } #menu .btn { min-width: 170px; } }

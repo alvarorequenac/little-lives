@@ -1,0 +1,12 @@
+/* Twenty-five in-game days left to run, in every place and season, watching for errors; then how fast a frame is drawn. */
+module.exports = async (B, ok) => {
+  await B.eval(require('./helpers') + `T.auto(); LW.S.flags={key:1,first:1,letter:1}; LW.S.lives.met=1; for(const k of LW.LIVES_ORDER){const r=LW.lives.make(k);r.stage='well';} LW.S.set.season='drift'; LW.S.day=1;`); const n0 = B.errors.length;
+  const r = await B.eval(`const seen={w:{},s:{},e:{},v:{},bad:0,stuck:{}}; const raf=window.requestAnimationFrame; const maps=['clinic','town','clinic','shelter','woods','shop','shore','loft','home_ada','clinic']; let mi=0; const d0=LW.S.day; let n=0; const pos={};
+    while(LW.S.day<d0+25&&n<40000){ n++; if(n%220===0){ const m=maps[++mi%maps.length],M=LW.MAPS[m]; LW.main.arrive(m,M.w/2,M.h-40,'up'); LW.main.unstick(); }
+      if(LW.ui.busy()){ await LW.wait(5); continue; } LW.S.min+=0; LW.main.advance(1.2); LW.main.tick(.05); const W=LW.world; seen.w[W.weather]=1; seen.s[LW.season()]=1; if(!LW.S.clinic.open&&LW.hour()>8&&LW.hour()<16){LW.S.clinic.open=true;LW.S.clinic.next=0;} for(const v of LW.clinic.list)seen.v[v.id]=1;
+      for(const a of [...LW.residents.here(),...LW.clinic.list,...LW.lives.list]) if(!isFinite(a.x)||!isFinite(a.y)||a.x<-30||a.y<-30||a.x>W.map.w+30||a.y>W.map.h+40){seen.bad++;seen.who=a.id+' '+(a.x|0)+','+(a.y|0)+' '+W.id;} if(n%400===0) await LW.wait(0); }
+    return {days:LW.S.day-d0,frames:n,weather:Object.keys(seen.w).join(' '),seasons:Object.keys(seen.s).length,visitors:Object.keys(seen.v).length,bad:seen.bad,who:seen.who,parts:LW.world.parts.length};`);
+  ok('twenty-five days pass without trouble', r.days >= 25 && !r.bad && r.seasons === 4 && B.errors.length === n0, JSON.stringify(r));
+  for (const [m, x, y, h, day, w] of [['town', 530, 300, 22, 3, 'rain'], ['woods', 300, 260, 12, 3, 'clear'], ['shore', 400, 240, 12, 3, 'clear'], ['clinic', 200, 180, 21, 3, 'rain']]) { const t = await B.eval(`LW.S.min=${h}*60; LW.main.arrive('${m}',${x},${y},'down'); LW.main.unstick(); LW.world.setWeather('${w}'); for(let i=0;i<120;i++) LW.main.tick(.016); const a=performance.now(); for(let i=0;i<300;i++) LW.main.tick(.016); LW.E.g.getImageData(0,0,1,1); return (performance.now()-a)/300;`); ok(`${m}, ${h}:00, ${w}: ${t.toFixed(2)} ms to draw a frame (16.7 allowed)`, t < 9); }
+  const sz = await B.eval("return JSON.stringify(LW.S).length"); ok('the save stays small', sz < 60000, sz + ' characters');
+};
